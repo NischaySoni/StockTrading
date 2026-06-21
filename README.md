@@ -66,6 +66,36 @@ POST http://127.0.0.1:4000/api/market/tick
 
 That endpoint changes each stock price up or down, updates `stocks.current_price`, and inserts a new row into `stock_price_history`.
 
+## Deploy From GitHub
+
+The simplest deployment is one Node web service that serves both the API and the built React frontend.
+
+Recommended setup:
+
+- Web service: Render
+- MySQL database: Railway, Aiven, PlanetScale, or any hosted MySQL provider
+
+Render settings:
+
+```text
+Build Command: npm install && npm run build
+Start Command: npm start
+```
+
+Environment variables:
+
+```text
+PORT=10000
+JWT_SECRET=use_any_long_random_secret
+MYSQL_HOST=your_mysql_host
+MYSQL_PORT=3306
+MYSQL_USER=your_mysql_user
+MYSQL_PASSWORD=your_mysql_password
+MYSQL_DATABASE=stock_trading_db
+```
+
+After creating the hosted MySQL database, run `schema.sql`, then `sample_data.sql`, then optionally `add_more_stocks.sql` using the provider's SQL console or a MySQL client.
+
 ## How To Run
 
 ```sql

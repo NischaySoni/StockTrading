@@ -4,6 +4,8 @@ import dotenv from "dotenv";
 import express from "express";
 import jwt from "jsonwebtoken";
 import mysql from "mysql2/promise";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { account, alerts, holdings, orders, priceHistory, stocks, watchlist } from "./demoData.js";
 
 dotenv.config();
@@ -11,6 +13,8 @@ dotenv.config();
 const app = express();
 const port = Number(process.env.PORT || 4000);
 const jwtSecret = process.env.JWT_SECRET || "dev-secret-change-me";
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const distPath = path.resolve(__dirname, "../dist");
 
 app.use(cors());
 app.use(express.json());
@@ -665,6 +669,12 @@ app.post("/api/orders", async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: "Unable to create order", detail: error.message });
   }
+});
+
+app.use(express.static(distPath));
+
+app.get(/.*/, (_req, res) => {
+  res.sendFile(path.join(distPath, "index.html"));
 });
 
 app.listen(port, () => {
