@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .env
+.env.example
 .vscode/
 mysql.session.sql
 npm-debug.log*
